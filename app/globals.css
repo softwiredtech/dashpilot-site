@@ -1622,7 +1622,8 @@ h1 .accent {
   line-height: 1.4;
 }
 
-.partial-note {
+.partial-note,
+.import-note {
   padding: 12px 14px;
   border: 1px solid rgba(242, 180, 107, 0.4);
   border-radius: 10px;
@@ -1632,8 +1633,14 @@ h1 .accent {
   line-height: 1.55;
 }
 
-.partial-note strong {
+.partial-note strong,
+.import-note strong {
   color: #f2b46b;
+}
+
+.order-summary-import {
+  color: #f2b46b;
+  font-weight: 500;
 }
 
 .picker-card-title {

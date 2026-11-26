@@ -6,7 +6,12 @@ import { track } from "@/lib/analytics";
 import { readConsent } from "@/lib/consent";
 import { ORDERS_OPEN } from "@/lib/flags";
 import { BEGIN_CHECKOUT_LABEL, trackConversion } from "@/lib/gtag";
-import { COUNTRIES, findCountry, SHIPPING_EUR } from "@/lib/markets";
+import {
+  COUNTRIES,
+  findCountry,
+  IMPORT_CHARGES_MAX_PERCENT,
+  SHIPPING_EUR,
+} from "@/lib/markets";
 import {
   listPriceEur,
   OFFER_ACTIVE,
@@ -67,6 +72,11 @@ export default function OrderPage() {
         Math.round((shippingCents * country.vatRate) / 100)
       : 0;
   const totalCents = priceCents + shippingCents + vatCents;
+  // Outside the EU we collect no tax, so customs charges land on the customer.
+  const importChargesApply = !!country && country.market !== "EU";
+  const importChargesMaxCents = Math.round(
+    ((priceCents + shippingCents) * IMPORT_CHARGES_MAX_PERCENT) / 100
+  );
 
   if (!ORDERS_OPEN) {
     return (
@@ -382,7 +392,7 @@ export default function OrderPage() {
                         <span className="picker-card-desc">{v.description}</span>
                         {v.partialSupport && (
                           <span className="partial-badge">
-                            Partial support: dashboard only, no controls yet
+                            Partial support: dashboard supported, controls and automations limited
                           </span>
                         )}
                       </button>
@@ -589,15 +599,23 @@ export default function OrderPage() {
                   <span>{euro(vatCents)}</span>
                 </div>
               ) : (
-                <p className="form-hint">
-                  Prices exclude tax. Import duties and taxes may be collected
-                  by the carrier on delivery.
-                </p>
+                <div className="order-summary-row order-summary-import">
+                  <span>Import tariffs, taxes and carrier fees</span>
+                  <span>Not included</span>
+                </div>
               )}
               <div className="order-summary-row order-summary-total">
-                <span>Total</span>
+                <span>Total{importChargesApply ? " charged today" : ""}</span>
                 <span>{euro(totalCents)}</span>
               </div>
+              {importChargesApply && (
+                <p className="import-note" role="note">
+                  <strong>Import charges are not included.</strong> Import
+                  tariffs, taxes and carrier fees are payable on delivery and
+                  can add up to {IMPORT_CHARGES_MAX_PERCENT}% of the order
+                  value (about {euro(importChargesMaxCents)} on this order).
+                </p>
+              )}
             </div>
           )}
 

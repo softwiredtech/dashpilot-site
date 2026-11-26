@@ -52,9 +52,11 @@ export default function Terms() {
           with a valid VAT number from a member state other than Hungary are
           charged 0% VAT under the reverse-charge mechanism (Art. 196 EU VAT
           Directive) and account for VAT themselves. For deliveries to the UK,
-          US, Canada and Australia, prices are net of tax; any import duties or
-          taxes
-          are collected from you by the carrier and are your responsibility.
+          US, Canada and Australia, prices are net of tax and do not include
+          import charges. Any import tariffs, duties or taxes are collected
+          from you by your customs authority or the carrier and are your
+          responsibility. Depending on your country, these can be as high as
+          30% of the order value.
           Payment is handled by Stripe; we never see your card details. The
           contract is concluded when your payment is confirmed.
         </p>

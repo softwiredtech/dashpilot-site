@@ -12,7 +12,7 @@ export type VehicleVariant = {
 
 /** What "partial support" means for a variant, shown wherever it's flagged. */
 export const PARTIAL_SUPPORT_NOTE =
-  "The car dashboard is fully supported. Controls are not supported yet on this variant.";
+  "The car dashboard is supported. Controls and automations are limited on this variant.";
 
 export type VehicleModel = {
   code: string;
@@ -50,6 +50,7 @@ export const VEHICLE_MODELS: VehicleModel[] = [
         name: "Facelift / Highland [Premium]",
         description:
           "Manufactured from late 2023 onward, with leather seats and an RGB strip.",
+        partialSupport: true,
       },
       {
         code: "standard",

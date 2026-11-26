@@ -2,7 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { findVehicle } from "@/app/order/vehicles";
 import { ORDERS_OPEN } from "@/lib/flags";
-import { findCountry, SHIPPING_EUR, type Country } from "@/lib/markets";
+import {
+  findCountry,
+  IMPORT_CHARGES_MAX_PERCENT,
+  SHIPPING_EUR,
+  type Country,
+} from "@/lib/markets";
 import { OFFER_ACTIVE, OFFER_PERCENT, unitPriceEur } from "@/lib/pricing";
 import { getStripe } from "@/lib/stripe";
 import {
@@ -213,13 +218,17 @@ export async function POST(req: NextRequest) {
                   : "no harness"
               })${
                 vehicle?.variant.partialSupport
-                  ? " · Partial support: dashboard only, controls not supported yet"
+                  ? " · Partial support: dashboard supported, controls and automations limited"
                   : ""
               }${
                 OFFER_ACTIVE ? ` · Special offer: ${OFFER_PERCENT}% off` : ""
               }${
                 reverseCharge
                   ? " · Reverse charge: VAT to be accounted for by the recipient (Art. 196 EU VAT Directive)"
+                  : ""
+              }${
+                country.market !== "EU"
+                  ? ` · Import tariffs, duties and taxes NOT included: payable by you on delivery (can be up to ${IMPORT_CHARGES_MAX_PERCENT}% of the order value)`
                   : ""
               }`,
             },

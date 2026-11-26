@@ -12,6 +12,13 @@
  * state announces a rate change.
  */
 
+/**
+ * Rough upper bound, in percent of the order value, for the import tariffs,
+ * duties and taxes a customer outside the EU may be charged on delivery.
+ * An estimate shown as a warning, not something we calculate or collect.
+ */
+export const IMPORT_CHARGES_MAX_PERCENT = 30;
+
 export type Market = "EU" | "UK" | "US" | "CA" | "AU";
 
 export type Country = {
