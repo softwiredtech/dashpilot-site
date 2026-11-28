@@ -434,23 +434,6 @@ nav {
 }
 
 /* ---------- SPECIAL OFFER ---------- */
-/* Solid accent chip ("20% off"), reused on the hero pill and the order page. */
-.offer-chip {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #0a0a0c;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  line-height: 1.4;
-}
-
 /* Struck-through pre-offer price. */
 .price-was {
   color: var(--text-mute);
@@ -466,38 +449,43 @@ nav {
   font-size: 22px;
 }
 
-.offer-pill {
+/* Hero sale banner: red tag, oversized sale price, yellow saving chip and a
+   boxed countdown. Red and yellow are reserved for the sale so it stands
+   apart from the green the rest of the site uses. */
+.sale-banner {
+  --sale: #ff3b30;
+  --sale-hot: #ff5a36;
+  --sale-yellow: #ffd60a;
   position: relative;
   display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 10px;
-  padding: 6px 14px 6px 6px;
-  margin-bottom: 20px;
-  border-radius: 999px;
-  border: 1px solid rgba(136, 224, 166, 0.55);
+  padding: 14px 18px 16px;
+  margin-bottom: 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 59, 48, 0.65);
   background:
-    linear-gradient(90deg, rgba(136, 224, 166, 0.2), rgba(136, 224, 166, 0.07)),
-    rgba(10, 10, 12, 0.6);
+    radial-gradient(120% 160% at 0% 0%, rgba(255, 59, 48, 0.3) 0%, rgba(255, 59, 48, 0.05) 60%),
+    rgba(10, 10, 12, 0.72);
   backdrop-filter: blur(10px);
   box-shadow:
-    0 0 0 4px rgba(136, 224, 166, 0.06),
-    0 8px 32px rgba(136, 224, 166, 0.18);
+    0 0 0 4px rgba(255, 59, 48, 0.08),
+    0 10px 40px rgba(255, 59, 48, 0.28);
   color: var(--text);
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
+  text-align: left;
   overflow: hidden;
   isolation: isolate;
-  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
 }
 
-/* A slow sheen that crosses the pill every few seconds. */
-.offer-pill::after {
+/* A slow sheen that crosses the banner every few seconds. */
+.sale-banner::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(100deg, transparent 30%, rgba(200, 255, 220, 0.28) 50%, transparent 70%);
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 220, 200, 0.2) 50%, transparent 70%);
   transform: translateX(-100%);
   animation: offer-sheen 6s ease-in-out 1.2s infinite;
 }
@@ -508,68 +496,133 @@ nav {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .offer-pill::after { animation: none; }
+  .sale-banner::after { animation: none; }
 }
 
-.offer-pill:hover {
-  border-color: var(--accent);
+.sale-banner:hover {
+  border-color: var(--sale);
   box-shadow:
-    0 0 0 4px rgba(136, 224, 166, 0.1),
-    0 10px 36px rgba(136, 224, 166, 0.3);
+    0 0 0 4px rgba(255, 59, 48, 0.14),
+    0 12px 44px rgba(255, 59, 48, 0.42);
   transform: translateY(-1px);
 }
 
-.offer-pill .offer-chip {
-  padding: 4px 10px;
-  font-size: 12px;
-  box-shadow: 0 0 14px rgba(136, 224, 166, 0.55);
-}
-
-.offer-pill-text {
+.sale-tag {
   display: inline-flex;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.offer-pill-price {
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--sale), var(--sale-hot));
+  color: #fff;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  box-shadow: 0 0 18px rgba(255, 59, 48, 0.55);
+}
+
+/* Tag and countdown share the first line; the countdown wraps under the tag
+   when the column is too narrow. */
+.sale-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+
+.sale-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sale-price-now {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  color: #fff;
+  text-shadow: 0 0 28px rgba(255, 59, 48, 0.75);
+}
+
+.sale-price-meta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.sale-price-was {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 18px;
+  color: rgba(244, 244, 245, 0.7);
+  text-decoration: line-through;
+  text-decoration-color: var(--sale);
+  text-decoration-thickness: 2px;
+}
+
+.sale-save {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--sale-yellow);
+  color: #0a0a0c;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sale-timer {
+  font-size: 13px;
+  color: rgba(244, 244, 245, 0.7);
+  white-space: nowrap;
+}
+
+/* Fixed-width digits so the line doesn't jitter as it ticks. */
+.sale-timer-value {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--sale-yellow);
 }
 
-.offer-pill-price s {
-  color: var(--text-dim);
-  font-weight: 400;
-  text-decoration-thickness: 1px;
-  margin-left: 2px;
+/* Phones: the hero is centred and short on space, so tighten everything. */
+@media (max-width: 749px) {
+  .sale-banner {
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px 14px;
+    margin-bottom: 14px;
+  }
+
+  .sale-head { justify-content: center; }
+
+  .sale-price-now { font-size: 52px; }
 }
 
-.offer-pill-arrow {
-  width: 14px;
-  height: 14px;
-  color: var(--accent);
-  transition: transform 0.2s;
-}
-
-.offer-pill:hover .offer-pill-arrow {
-  transform: translateX(2px);
-}
-
-/* Order page: highlighted card under the price line. */
+/* Order page: sale card under the price line, same red/yellow as the hero. */
 .offer-card {
+  --sale: #ff3b30;
+  --sale-hot: #ff5a36;
+  --sale-yellow: #ffd60a;
   position: relative;
   display: flex;
-  align-items: center;
-  gap: 16px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
   margin: -12px 0 28px;
-  padding: 14px 18px 14px 14px;
+  padding: 16px 18px;
   border-radius: 14px;
-  border: 1px solid rgba(136, 224, 166, 0.45);
+  border: 1px solid rgba(255, 59, 48, 0.6);
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(136, 224, 166, 0.22) 0%, rgba(136, 224, 166, 0.04) 60%),
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 59, 48, 0.26) 0%, rgba(255, 59, 48, 0.04) 60%),
     var(--bg-elev);
-  box-shadow: 0 10px 40px rgba(136, 224, 166, 0.12);
+  box-shadow: 0 10px 40px rgba(255, 59, 48, 0.18);
   overflow: hidden;
   isolation: isolate;
 }
@@ -579,7 +632,7 @@ nav {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(100deg, transparent 30%, rgba(200, 255, 220, 0.12) 50%, transparent 70%);
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 220, 200, 0.12) 50%, transparent 70%);
   transform: translateX(-100%);
   animation: offer-sheen 7s ease-in-out 0.8s infinite;
 }
@@ -588,83 +641,18 @@ nav {
   .offer-card::after { animation: none; }
 }
 
-.offer-card-badge {
-  flex-shrink: 0;
-  width: 58px;
-  height: 58px;
-  border-radius: 12px;
-  background: var(--accent);
-  color: #0a0a0c;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 22px rgba(136, 224, 166, 0.45);
-}
-
-.offer-card-percent {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.offer-card-off {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-top: 2px;
-}
-
-.offer-card-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.offer-card-title {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
 .offer-card-desc {
   font-size: 13.5px;
   color: var(--text-dim);
-  margin-top: 2px;
 }
 
-.offer-card-price {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  font-family: var(--font-mono), ui-monospace, monospace;
-}
-
-.offer-card-now {
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--accent);
-  line-height: 1.1;
-}
-
-.offer-card-price s {
-  font-size: 13px;
-  color: var(--text-mute);
-  text-decoration-thickness: 1px;
+.offer-card .sale-price-now {
+  font-size: 56px;
 }
 
 @media (max-width: 480px) {
-  .offer-card { gap: 12px; padding: 12px 14px 12px 12px; }
-  .offer-card-badge { width: 50px; height: 50px; }
-  .offer-card-percent { font-size: 19px; }
-  .offer-card-title { font-size: 15px; }
-  .offer-card-desc { font-size: 12.5px; }
-  .offer-card-now { font-size: 17px; }
+  .offer-card { padding: 14px; }
+  .offer-card .sale-price-now { font-size: 48px; }
 }
 
 @media (min-width: 1360px) {

@@ -47,7 +47,7 @@ export default function Terms() {
 
         <h2>Prices, VAT and payment</h2>
         <p>
-          Prices are in euros, excluding VAT. For deliveries within the EU,
+          Prices are in US dollars, excluding VAT. For deliveries within the EU,
           your country&apos;s VAT is added at checkout. EU businesses ordering
           with a valid VAT number from a member state other than Hungary are
           charged 0% VAT under the reverse-charge mechanism (Art. 196 EU VAT
@@ -63,7 +63,7 @@ export default function Terms() {
 
         <h2>Shipping</h2>
         <p>
-          We ship to the EU (€12), and to the UK, US, Canada and Australia (€20).
+          We ship to the EU ($12), and to the UK, US, Canada and Australia ($20).
           Dispatch
           estimates are shown at the time of ordering; early-access batches are
           produced in limited runs, so dates are estimates rather than

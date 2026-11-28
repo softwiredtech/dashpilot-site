@@ -10,20 +10,25 @@ import {
   COUNTRIES,
   findCountry,
   IMPORT_CHARGES_MAX_PERCENT,
-  SHIPPING_EUR,
+  SHIPPING_USD,
 } from "@/lib/markets";
 import {
-  listPriceEur,
-  OFFER_ACTIVE,
-  OFFER_PERCENT,
-  unitPriceEur,
+  CURRENCY,
+  formatUsd,
+  listPriceUsd,
+  saleActive,
+  SALE_ENDS_AT,
+  unitPriceUsd,
 } from "@/lib/pricing";
+import { useNow } from "@/lib/useNow";
 import { parseEuVat, qualifiesForReverseCharge } from "@/lib/vat";
+
+import { SalePrice, SaleTag, SaleTimer } from "@/components/SalePromo";
 
 import { DEVICE_ONLY, PARTIAL_SUPPORT_NOTE, VEHICLE_MODELS } from "./vehicles";
 
-const euro = (cents: number) =>
-  `€${(cents / 100).toLocaleString("en-US", {
+const money = (cents: number) =>
+  `$${(cents / 100).toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })}`;
@@ -47,16 +52,23 @@ export default function OrderPage() {
   );
   const productChosen = deviceOnly || Boolean(selectedVariant);
 
-  const price = unitPriceEur(deviceOnly);
-  const formattedPrice = `€${price.toLocaleString("en-US")}`;
-  const listPrice = listPriceEur(deviceOnly);
-  const formattedListPrice = `€${listPrice.toLocaleString("en-US")}`;
-  // What skipping the harness saves at today's prices, offer included.
-  const deviceOnlySaving = unitPriceEur(false) - unitPriceEur(true);
+  // Ticks every second, so the countdown runs and the prices flip back to
+  // list price the moment the sale ends. Until the browser clock is known,
+  // assume the sale is still on, matching the prerendered page.
+  const now = useNow();
+  const at = now ?? SALE_ENDS_AT - 1;
+  const onSale = saleActive(at);
+
+  const price = unitPriceUsd(deviceOnly, at);
+  const formattedPrice = formatUsd(price);
+  const listPrice = listPriceUsd(deviceOnly);
+  const formattedListPrice = formatUsd(listPrice);
+  // What skipping the harness saves at today's prices.
+  const deviceOnlySaving = unitPriceUsd(false, at) - unitPriceUsd(true, at);
 
   const country = findCountry(shippingCountry);
   const priceCents = price * 100;
-  const shippingCents = country ? SHIPPING_EUR[country.market] * 100 : 0;
+  const shippingCents = country ? SHIPPING_USD[country.market] * 100 : 0;
   // EU companies with a VAT number from another member state get the 0%
   // intra-community reverse charge. Mirrors the server's decision; the number
   // itself is verified against VIES server-side.
@@ -92,7 +104,7 @@ export default function OrderPage() {
           <div className="prelaunch-card">
             <div className="prelaunch-price">
               <span className="prelaunch-amount">{formattedPrice}</span>
-              {OFFER_ACTIVE && <s className="price-was">{formattedListPrice}</s>}
+              {onSale && <s className="price-was">{formattedListPrice}</s>}
               <span className="prelaunch-unit">excl. VAT</span>
             </div>
             <p className="prelaunch-vat">
@@ -183,7 +195,7 @@ export default function OrderPage() {
         buyer: isCompany ? "company" : "individual",
       });
       if (readConsent() === "granted") {
-        trackConversion(BEGIN_CHECKOUT_LABEL, { value: price, currency: "EUR" });
+        trackConversion(BEGIN_CHECKOUT_LABEL, { value: price, currency: CURRENCY.toUpperCase() });
       }
       window.location.href = result.url;
     } catch (err) {
@@ -200,7 +212,7 @@ export default function OrderPage() {
         <h1>Order DashKit</h1>
         <p className="order-price">
           DashKit{deviceOnly ? " (device only)" : ""} · {formattedPrice}
-          {OFFER_ACTIVE && (
+          {onSale && (
             <>
               {" "}
               <s className="price-was">{formattedListPrice}</s>
@@ -208,22 +220,16 @@ export default function OrderPage() {
           )}{" "}
           excl. VAT
         </p>
-        {OFFER_ACTIVE && (
+        {onSale && (
           <div className="offer-card">
-            <span className="offer-card-badge">
-              <span className="offer-card-percent">{OFFER_PERCENT}%</span>
-              <span className="offer-card-off">off</span>
+            <span className="sale-head">
+              <SaleTag />
+              <SaleTimer now={now} />
             </span>
-            <div className="offer-card-body">
-              <p className="offer-card-title">Special offer</p>
-              <p className="offer-card-desc">
-                You save €{listPrice - price}. Already applied, no code needed.
-              </p>
-            </div>
-            <div className="offer-card-price">
-              <span className="offer-card-now">{formattedPrice}</span>
-              <s>{formattedListPrice}</s>
-            </div>
+            <SalePrice deviceOnly={deviceOnly} />
+            <p className="offer-card-desc">
+              Excl. VAT. Already applied, no code needed.
+            </p>
           </div>
         )}
 
@@ -331,7 +337,7 @@ export default function OrderPage() {
                   >
                     <span className="picker-card-title">Device only</span>
                     <span className="picker-card-desc">
-                      No harness. Save €{deviceOnlySaving} if you
+                      No harness. Save {formatUsd(deviceOnlySaving)} if you
                       already have one or plan to wire it yourself.
                     </span>
                   </button>
@@ -572,21 +578,21 @@ export default function OrderPage() {
               <div className="order-summary-row">
                 <span>DashKit{deviceOnly ? " (device only)" : ""}</span>
                 <span>
-                  {OFFER_ACTIVE && (
-                    <s className="price-was">{euro(listPrice * 100)}</s>
+                  {onSale && (
+                    <s className="price-was">{money(listPrice * 100)}</s>
                   )}
-                  {euro(priceCents)}
+                  {money(priceCents)}
                 </span>
               </div>
               <div className="order-summary-row">
                 <span>Shipping ({country.name})</span>
-                <span>{euro(shippingCents)}</span>
+                <span>{money(shippingCents)}</span>
               </div>
               {reverseCharge ? (
                 <>
                   <div className="order-summary-row">
                     <span>VAT (reverse charge)</span>
-                    <span>{euro(0)}</span>
+                    <span>{money(0)}</span>
                   </div>
                   <p className="form-hint">
                     VAT to be accounted for by the recipient (Art. 196 EU VAT
@@ -596,7 +602,7 @@ export default function OrderPage() {
               ) : country.vatRate ? (
                 <div className="order-summary-row">
                   <span>VAT ({country.vatRate}%)</span>
-                  <span>{euro(vatCents)}</span>
+                  <span>{money(vatCents)}</span>
                 </div>
               ) : (
                 <div className="order-summary-row order-summary-import">
@@ -606,14 +612,14 @@ export default function OrderPage() {
               )}
               <div className="order-summary-row order-summary-total">
                 <span>Total{importChargesApply ? " charged today" : ""}</span>
-                <span>{euro(totalCents)}</span>
+                <span>{money(totalCents)}</span>
               </div>
               {importChargesApply && (
                 <p className="import-note" role="note">
                   <strong>Import charges are not included.</strong> Import
                   tariffs, taxes and carrier fees are payable on delivery and
                   can add up to {IMPORT_CHARGES_MAX_PERCENT}% of the order
-                  value (about {euro(importChargesMaxCents)} on this order).
+                  value (about {money(importChargesMaxCents)} on this order).
                 </p>
               )}
             </div>
@@ -649,7 +655,7 @@ export default function OrderPage() {
             {loading
               ? "Processing…"
               : country
-                ? `Pay ${euro(totalCents)}`
+                ? `Pay ${money(totalCents)}`
                 : `Pay ${formattedPrice}`}
           </button>
 

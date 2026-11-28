@@ -30,8 +30,8 @@ export type Country = {
   vatRate?: number;
 };
 
-/** Flat shipping per market, in EUR (net — VAT is added on top for EU). */
-export const SHIPPING_EUR: Record<Market, number> = {
+/** Flat shipping per market, in USD (net — VAT is added on top for EU). */
+export const SHIPPING_USD: Record<Market, number> = {
   EU: 12,
   UK: 20,
   US: 20,

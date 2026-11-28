@@ -23,7 +23,7 @@ async function paidSession(sessionId: string | undefined) {
       id: session.id,
       // Net of VAT (shipping included), so ad ROAS isn't inflated by tax.
       value: (session.amount_subtotal ?? 0) / 100,
-      currency: (session.currency ?? "eur").toUpperCase(),
+      currency: (session.currency ?? "usd").toUpperCase(),
     };
   } catch (err) {
     console.error("Could not retrieve checkout session:", err);
