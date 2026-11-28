@@ -591,18 +591,37 @@ nav {
   color: var(--sale-yellow);
 }
 
-/* Phones: the hero is centred and short on space, so tighten everything. */
+/* Phones: the hero is centred and short on space, so the banner shrinks to
+   keep the buttons high on the screen. */
 @media (max-width: 749px) {
   .sale-banner {
     align-items: center;
-    gap: 8px;
-    padding: 12px 14px 14px;
-    margin-bottom: 14px;
+    gap: 5px;
+    padding: 9px 14px 10px;
+    margin-bottom: 10px;
+    border-radius: 16px;
   }
 
-  .sale-head { justify-content: center; }
+  .sale-head {
+    justify-content: center;
+    gap: 4px 12px;
+  }
 
-  .sale-price-now { font-size: 52px; }
+  .sale-banner .sale-tag {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+
+  .sale-banner .sale-timer { font-size: 12px; }
+  .sale-banner .sale-price { gap: 10px; }
+  .sale-banner .sale-price-now { font-size: 40px; }
+  .sale-banner .sale-price-meta { gap: 3px; }
+  .sale-banner .sale-price-was { font-size: 15px; }
+
+  .sale-banner .sale-save {
+    padding: 2px 7px;
+    font-size: 11px;
+  }
 }
 
 /* Order page: sale card under the price line, same red/yellow as the hero. */
@@ -695,7 +714,7 @@ nav {
     /* The device's slot. */
     gap: calc(var(--photo) * 0.38);
     text-align: center;
-    padding: 28px 16px 32px;
+    padding: 20px 16px 28px;
   }
 
   .hero-copy {
