@@ -1,31 +1,62 @@
 /**
- * DashKit unit pricing, in whole euros net of VAT. Shared by the order form
- * (preview) and /api/checkout (what Stripe actually charges) so the two can't
- * drift apart.
+ * DashKit unit pricing, in whole US dollars net of VAT. Shared by the order
+ * form (preview) and /api/checkout (what Stripe actually charges) so the two
+ * can't drift apart.
  */
+
+/** Currency everything is displayed and charged in (Stripe's lowercase code). */
+export const CURRENCY = "usd";
 
 /** Full price: device + plug-and-play harness. */
-export const BASE_PRICE_EUR = Number(process.env.NEXT_PUBLIC_PRICE_EUR) || 139;
+export const BASE_PRICE_USD = Number(process.env.NEXT_PUBLIC_PRICE_USD) || 139;
 
-/** Knocked off the base price when the buyer skips the harness. */
-export const DEVICE_ONLY_DISCOUNT_EUR = 12;
+/** Knocked off the price when the buyer skips the harness, sale or not. */
+export const DEVICE_ONLY_DISCOUNT_USD = 12;
 
 /**
- * Site-wide special offer, as a percentage off the device price (shipping is
- * not discounted). Defaults to 20; set NEXT_PUBLIC_OFFER_PERCENT=0 to end the
- * offer, which also hides every banner and strikethrough price.
+ * Time-limited sale. While it runs the full kit costs SALE_PRICE_USD instead
+ * of BASE_PRICE_USD; the moment SALE_ENDS_AT passes, every price falls back
+ * to the list price and the banners and countdown disappear. /api/checkout
+ * checks the clock per request, so the sale price can't be bought late.
+ *
+ * To end the sale early set NEXT_PUBLIC_SALE_ENDS_AT to a past date; to
+ * extend it, to a later one (any ISO 8601 timestamp).
  */
-const offerEnv = Number(process.env.NEXT_PUBLIC_OFFER_PERCENT ?? 20);
-export const OFFER_PERCENT =
-  Number.isFinite(offerEnv) && offerEnv > 0 && offerEnv < 100 ? offerEnv : 0;
-export const OFFER_ACTIVE = OFFER_PERCENT > 0;
+export const SALE_NAME = "After Black Friday sale";
+export const SALE_PRICE_USD = 99;
+const saleEndsAt = Date.parse(
+  process.env.NEXT_PUBLIC_SALE_ENDS_AT || "2026-12-05T23:59:59+01:00"
+);
+/** Sale end as epoch milliseconds; 0 when the configured date is unparseable. */
+export const SALE_ENDS_AT = Number.isFinite(saleEndsAt) ? saleEndsAt : 0;
 
-/** Price before the special offer, shown struck through while it runs. */
-export function listPriceEur(deviceOnly: boolean): number {
-  return deviceOnly ? BASE_PRICE_EUR - DEVICE_ONLY_DISCOUNT_EUR : BASE_PRICE_EUR;
+/** Whether the sale is running at `now` (epoch ms). */
+export function saleActive(now: number): boolean {
+  return now < SALE_ENDS_AT && SALE_PRICE_USD < BASE_PRICE_USD;
 }
 
-/** What the buyer actually pays, rounded to whole euros. */
-export function unitPriceEur(deviceOnly: boolean): number {
-  return Math.round((listPriceEur(deviceOnly) * (100 - OFFER_PERCENT)) / 100);
+/** Price outside the sale, shown struck through while it runs. */
+export function listPriceUsd(deviceOnly: boolean): number {
+  return deviceOnly ? BASE_PRICE_USD - DEVICE_ONLY_DISCOUNT_USD : BASE_PRICE_USD;
+}
+
+/** What the buyer actually pays at `now` (epoch ms). */
+export function unitPriceUsd(deviceOnly: boolean, now: number): number {
+  if (!saleActive(now)) return listPriceUsd(deviceOnly);
+  return deviceOnly ? SALE_PRICE_USD - DEVICE_ONLY_DISCOUNT_USD : SALE_PRICE_USD;
+}
+
+/** "$1,234" for whole-dollar amounts. */
+export function formatUsd(dollars: number): string {
+  return `$${dollars.toLocaleString("en-US")}`;
+}
+
+/** Time left until the sale ends, as "6d 04h 12m 09s". */
+export function formatSaleCountdown(now: number): string {
+  const total = Math.max(0, Math.floor((SALE_ENDS_AT - now) / 1000));
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const days = Math.floor(total / 86400);
+  const hours = Math.floor((total % 86400) / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  return `${days > 0 ? `${days}d ` : ""}${pad(hours)}h ${pad(minutes)}m ${pad(total % 60)}s`;
 }

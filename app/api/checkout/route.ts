@@ -5,10 +5,10 @@ import { ORDERS_OPEN } from "@/lib/flags";
 import {
   findCountry,
   IMPORT_CHARGES_MAX_PERCENT,
-  SHIPPING_EUR,
+  SHIPPING_USD,
   type Country,
 } from "@/lib/markets";
-import { OFFER_ACTIVE, OFFER_PERCENT, unitPriceEur } from "@/lib/pricing";
+import { CURRENCY, saleActive, SALE_NAME, unitPriceUsd } from "@/lib/pricing";
 import { getStripe } from "@/lib/stripe";
 import {
   parseEuVat,
@@ -169,8 +169,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const priceEur = unitPriceEur(deviceOnly);
-    const shippingEur = SHIPPING_EUR[country.market];
+    // Priced by the server's clock at the moment of checkout, so the sale
+    // price stops being available the second the sale ends.
+    const now = Date.now();
+    const onSale = saleActive(now);
+    const priceUsd = unitPriceUsd(deviceOnly, now);
+    const shippingUsd = SHIPPING_USD[country.market];
     const origin = req.nextUrl.origin;
 
     // EU orders get the destination country's VAT on both the device and the
@@ -209,7 +213,7 @@ export async function POST(req: NextRequest) {
       line_items: [
         {
           price_data: {
-            currency: "eur",
+            currency: CURRENCY,
             product_data: {
               name: deviceOnly ? "DashKit (device only)" : "DashKit",
               description: `Dual CAN-FD device + DashPilot app (${
@@ -221,7 +225,7 @@ export async function POST(req: NextRequest) {
                   ? " · Partial support: dashboard supported, controls and automations limited"
                   : ""
               }${
-                OFFER_ACTIVE ? ` · Special offer: ${OFFER_PERCENT}% off` : ""
+                onSale ? ` · ${SALE_NAME}` : ""
               }${
                 reverseCharge
                   ? " · Reverse charge: VAT to be accounted for by the recipient (Art. 196 EU VAT Directive)"
@@ -232,18 +236,18 @@ export async function POST(req: NextRequest) {
                   : ""
               }`,
             },
-            unit_amount: priceEur * 100, // Stripe expects the amount in cents
+            unit_amount: priceUsd * 100, // Stripe expects the amount in cents
           },
           quantity: 1,
           ...(taxRates && { tax_rates: taxRates }),
         },
         {
           price_data: {
-            currency: "eur",
+            currency: CURRENCY,
             product_data: {
               name: `Shipping (${country.name})`,
             },
-            unit_amount: shippingEur * 100,
+            unit_amount: shippingUsd * 100,
           },
           quantity: 1,
           ...(taxRates && { tax_rates: taxRates }),
@@ -273,7 +277,7 @@ export async function POST(req: NextRequest) {
           vat_vies_status: viesStatus!,
         }),
         device_only: deviceOnly ? "true" : "false",
-        ...(OFFER_ACTIVE && { offer_percent: String(OFFER_PERCENT) }),
+        ...(onSale && { sale: SALE_NAME }),
         ...(vehicle
           ? {
               vehicle_model: vehicle.model.code,
