@@ -227,9 +227,6 @@ export default function OrderPage() {
               <SaleTimer now={now} />
             </span>
             <SalePrice deviceOnly={deviceOnly} />
-            <p className="offer-card-desc">
-              Excl. VAT. Already applied, no code needed.
-            </p>
           </div>
         )}
 
