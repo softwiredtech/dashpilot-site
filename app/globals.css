@@ -659,20 +659,43 @@ nav {
   .hero h1 { font-size: 96px; }
 }
 
-/* Phones: copy at the top, buttons at the bottom, device in between. */
+/* Phones: copy at the top, buttons at the bottom, and a gap between them
+   that is reserved for the device, so no text ever sits on top of it. The
+   hero grows past one screen when the copy needs the room. */
 @media (max-width: 749px) {
   .hero {
-    min-height: 600px;
+    /* Side of the square photo. The device spans about a third of it. */
+    --photo: min(160vw, 800px);
+    height: auto;
+    min-height: calc(100svh - var(--header-h));
+  }
+
+  /* Anchored to the bottom so the device lands in the gap just above the
+     buttons; the top edge fades out behind the copy. */
+  .hero .hero-bg {
+    top: auto !important;
+    right: auto !important;
+    left: 50% !important;
+    bottom: calc(160px - var(--photo) * 0.33) !important;
+    width: var(--photo) !important;
+    height: var(--photo) !important;
+    transform: translateX(-51%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 18%, #000 36%);
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.3) 18%, #000 36%);
   }
 
   .hero-shade {
-    background: linear-gradient(180deg, rgba(10, 10, 12, 0.75) 0%, rgba(10, 10, 12, 0.2) 34%, rgba(10, 10, 12, 0) 55%, rgba(10, 10, 12, 0.55) 80%, var(--bg) 100%);
+    background: linear-gradient(0deg, var(--bg) 0%, rgba(10, 10, 12, 0.55) 110px, rgba(10, 10, 12, 0) 200px);
   }
 
   .hero-inner {
+    height: auto;
+    min-height: calc(100svh - var(--header-h));
     justify-content: space-between;
+    /* The device's slot. */
+    gap: calc(var(--photo) * 0.38);
     text-align: center;
-    padding: 36px 16px 32px;
+    padding: 28px 16px 32px;
   }
 
   .hero-copy {
