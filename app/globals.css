@@ -641,11 +641,6 @@ nav {
   .offer-card::after { animation: none; }
 }
 
-.offer-card-desc {
-  font-size: 13.5px;
-  color: var(--text-dim);
-}
-
 .offer-card .sale-price-now {
   font-size: 56px;
 }
