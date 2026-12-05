@@ -1,5 +1,4 @@
 import {
-  formatSaleCountdown,
   formatUsd,
   listPriceUsd,
   SALE_ENDS_AT,
@@ -7,7 +6,7 @@ import {
   unitPriceUsd,
 } from "@/lib/pricing";
 
-/** Red "After Black Friday sale" tag. */
+/** Red "December sale" tag. */
 export function SaleTag() {
   return <span className="sale-tag">{SALE_NAME}</span>;
 }
@@ -25,19 +24,6 @@ export function SalePrice({ deviceOnly = false }: { deviceOnly?: boolean }) {
         <span className="sale-price-was">{formatUsd(listPrice)}</span>
         <span className="sale-save">Save {formatUsd(listPrice - price)}</span>
       </span>
-    </span>
-  );
-}
-
-/** Quiet "Ends in 6d 04h 12m 09s" line. `now` is null until the browser
- *  clock is known; nothing is shown until then. */
-export function SaleTimer({ now }: { now: number | null }) {
-  if (now === null) return null;
-
-  return (
-    <span className="sale-timer" role="timer">
-      Ends in{" "}
-      <span className="sale-timer-value">{formatSaleCountdown(now)}</span>
     </span>
   );
 }
