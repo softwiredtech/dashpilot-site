@@ -449,8 +449,8 @@ nav {
   font-size: 22px;
 }
 
-/* Hero sale banner: red tag, oversized sale price, yellow saving chip and a
-   boxed countdown. Red and yellow are reserved for the sale so it stands
+/* Hero sale banner: red tag, oversized sale price and yellow saving chip.
+   Red and yellow are reserved for the sale so it stands
    apart from the green the rest of the site uses. */
 .sale-banner {
   --sale: #ff3b30;
@@ -523,15 +523,6 @@ nav {
   box-shadow: 0 0 18px rgba(255, 59, 48, 0.55);
 }
 
-/* Tag and countdown share the first line; the countdown wraps under the tag
-   when the column is too narrow. */
-.sale-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
-}
-
 .sale-price {
   display: inline-flex;
   align-items: center;
@@ -577,20 +568,6 @@ nav {
   white-space: nowrap;
 }
 
-.sale-timer {
-  font-size: 13px;
-  color: rgba(244, 244, 245, 0.7);
-  white-space: nowrap;
-}
-
-/* Fixed-width digits so the line doesn't jitter as it ticks. */
-.sale-timer-value {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
-  color: var(--sale-yellow);
-}
-
 /* Phones: the hero is centred and short on space, so the banner shrinks to
    keep the buttons high on the screen. */
 @media (max-width: 749px) {
@@ -602,17 +579,11 @@ nav {
     border-radius: 16px;
   }
 
-  .sale-head {
-    justify-content: center;
-    gap: 4px 12px;
-  }
-
   .sale-banner .sale-tag {
     padding: 3px 8px;
     font-size: 11px;
   }
 
-  .sale-banner .sale-timer { font-size: 12px; }
   .sale-banner .sale-price { gap: 10px; }
   .sale-banner .sale-price-now { font-size: 40px; }
   .sale-banner .sale-price-meta { gap: 3px; }

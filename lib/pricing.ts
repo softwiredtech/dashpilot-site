@@ -16,16 +16,16 @@ export const DEVICE_ONLY_DISCOUNT_USD = 12;
 /**
  * Time-limited sale. While it runs the full kit costs SALE_PRICE_USD instead
  * of BASE_PRICE_USD; the moment SALE_ENDS_AT passes, every price falls back
- * to the list price and the banners and countdown disappear. /api/checkout
+ * to the list price and the banners disappear. /api/checkout
  * checks the clock per request, so the sale price can't be bought late.
  *
  * To end the sale early set NEXT_PUBLIC_SALE_ENDS_AT to a past date; to
  * extend it, to a later one (any ISO 8601 timestamp).
  */
-export const SALE_NAME = "After Black Friday sale";
+export const SALE_NAME = "December sale";
 export const SALE_PRICE_USD = 99;
 const saleEndsAt = Date.parse(
-  process.env.NEXT_PUBLIC_SALE_ENDS_AT || "2026-12-05T23:59:59+01:00"
+  process.env.NEXT_PUBLIC_SALE_ENDS_AT || "2026-12-31T23:59:59+01:00"
 );
 /** Sale end as epoch milliseconds; 0 when the configured date is unparseable. */
 export const SALE_ENDS_AT = Number.isFinite(saleEndsAt) ? saleEndsAt : 0;
@@ -49,14 +49,4 @@ export function unitPriceUsd(deviceOnly: boolean, now: number): number {
 /** "$1,234" for whole-dollar amounts. */
 export function formatUsd(dollars: number): string {
   return `$${dollars.toLocaleString("en-US")}`;
-}
-
-/** Time left until the sale ends, as "6d 04h 12m 09s". */
-export function formatSaleCountdown(now: number): string {
-  const total = Math.max(0, Math.floor((SALE_ENDS_AT - now) / 1000));
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const days = Math.floor(total / 86400);
-  const hours = Math.floor((total % 86400) / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  return `${days > 0 ? `${days}d ` : ""}${pad(hours)}h ${pad(minutes)}m ${pad(total % 60)}s`;
 }
