@@ -55,15 +55,15 @@ export default function Terms() {
           US, Canada, Australia and Norway, prices are net of tax and do not include
           import charges. Any import tariffs, duties or taxes are collected
           from you by your customs authority or the carrier and are your
-          responsibility. Depending on your country, these can be as high as
-          30% of the order value.
+          responsibility. Depending on your country, these can be
+          30% or more of the order value.
           Payment is handled by Stripe; we never see your card details. The
           contract is concluded when your payment is confirmed.
         </p>
 
         <h2>Shipping</h2>
         <p>
-          We ship to the EU ($12), and to the UK, US, Canada, Australia and Norway ($20).
+          We ship to the EU and Norway ($12), and to the UK, US, Canada and Australia ($20).
           Dispatch
           estimates are shown at the time of ordering; early-access batches are
           produced in limited runs, so dates are estimates rather than

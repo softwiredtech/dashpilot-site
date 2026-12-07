@@ -13,9 +13,11 @@
  */
 
 /**
- * Rough upper bound, in percent of the order value, for the import tariffs,
- * duties and taxes a customer outside the EU may be charged on delivery.
- * An estimate shown as a warning, not something we calculate or collect.
+ * Rough typical ceiling, in percent of the order value, for the import
+ * tariffs, duties and taxes a customer outside the EU may be charged on
+ * delivery. Shown as "N% or more": flat carrier clearance fees can push a
+ * small order past it (e.g. Norway: 25% VAT plus the carrier's fee). An
+ * estimate shown as a warning, not something we calculate or collect.
  */
 export const IMPORT_CHARGES_MAX_PERCENT = 30;
 
@@ -37,7 +39,7 @@ export const SHIPPING_USD: Record<Market, number> = {
   US: 20,
   CA: 20,
   AU: 20,
-  NO: 20,
+  NO: 12,
 };
 
 export const COUNTRIES: Country[] = [
