@@ -47,7 +47,7 @@ export default function Dashboards() {
             </Link>
             <p className="dash-hero-note">
               {ORDERS_OPEN
-                ? "Ships to EU, UK, US, Canada & Australia"
+                ? "Ships to EU, UK, US, Canada, Australia & Norway"
                 : "First batch ships end of August 2026"}
             </p>
           </div>
@@ -180,7 +180,7 @@ export default function Dashboards() {
           </div>
           <p className="how-note">
             {ORDERS_OPEN
-              ? "Ships to EU, UK, US, Canada & Australia"
+              ? "Ships to EU, UK, US, Canada, Australia & Norway"
               : "First batch ships end of August 2026"}
           </p>
         </div>

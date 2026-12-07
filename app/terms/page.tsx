@@ -52,7 +52,7 @@ export default function Terms() {
           with a valid VAT number from a member state other than Hungary are
           charged 0% VAT under the reverse-charge mechanism (Art. 196 EU VAT
           Directive) and account for VAT themselves. For deliveries to the UK,
-          US, Canada and Australia, prices are net of tax and do not include
+          US, Canada, Australia and Norway, prices are net of tax and do not include
           import charges. Any import tariffs, duties or taxes are collected
           from you by your customs authority or the carrier and are your
           responsibility. Depending on your country, these can be as high as
@@ -63,7 +63,7 @@ export default function Terms() {
 
         <h2>Shipping</h2>
         <p>
-          We ship to the EU ($12), and to the UK, US, Canada and Australia ($20).
+          We ship to the EU ($12), and to the UK, US, Canada, Australia and Norway ($20).
           Dispatch
           estimates are shown at the time of ordering; early-access batches are
           produced in limited runs, so dates are estimates rather than
