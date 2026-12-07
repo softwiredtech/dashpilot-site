@@ -13,9 +13,11 @@
  */
 
 /**
- * Rough upper bound, in percent of the order value, for the import tariffs,
- * duties and taxes a customer outside the EU may be charged on delivery.
- * An estimate shown as a warning, not something we calculate or collect.
+ * Rough typical ceiling, in percent of the order value, for the import
+ * tariffs, duties and taxes a customer outside the EU may be charged on
+ * delivery. Shown as "N% or more": flat carrier clearance fees can push a
+ * small order past it (e.g. Norway: 25% VAT plus the carrier's fee). An
+ * estimate shown as a warning, not something we calculate or collect.
  */
 export const IMPORT_CHARGES_MAX_PERCENT = 30;
 
@@ -37,13 +39,16 @@ export const SHIPPING_USD: Record<Market, number> = {
   US: 20,
   CA: 20,
   AU: 20,
-  NO: 20,
+  NO: 12,
 };
 
+/** Alphabetical by name: this is the order the checkout dropdowns show. */
 export const COUNTRIES: Country[] = [
+  { code: "AU", name: "Australia", market: "AU" },
   { code: "AT", name: "Austria", market: "EU", vatRate: 20 },
   { code: "BE", name: "Belgium", market: "EU", vatRate: 21 },
   { code: "BG", name: "Bulgaria", market: "EU", vatRate: 20 },
+  { code: "CA", name: "Canada", market: "CA" },
   { code: "HR", name: "Croatia", market: "EU", vatRate: 25 },
   { code: "CY", name: "Cyprus", market: "EU", vatRate: 19 },
   { code: "CZ", name: "Czechia", market: "EU", vatRate: 21 },
@@ -61,6 +66,7 @@ export const COUNTRIES: Country[] = [
   { code: "LU", name: "Luxembourg", market: "EU", vatRate: 17 },
   { code: "MT", name: "Malta", market: "EU", vatRate: 18 },
   { code: "NL", name: "Netherlands", market: "EU", vatRate: 21 },
+  { code: "NO", name: "Norway", market: "NO" },
   { code: "PL", name: "Poland", market: "EU", vatRate: 23 },
   { code: "PT", name: "Portugal", market: "EU", vatRate: 23 },
   { code: "RO", name: "Romania", market: "EU", vatRate: 21 },
@@ -68,9 +74,6 @@ export const COUNTRIES: Country[] = [
   { code: "SI", name: "Slovenia", market: "EU", vatRate: 22 },
   { code: "ES", name: "Spain", market: "EU", vatRate: 21 },
   { code: "SE", name: "Sweden", market: "EU", vatRate: 25 },
-  { code: "AU", name: "Australia", market: "AU" },
-  { code: "CA", name: "Canada", market: "CA" },
-  { code: "NO", name: "Norway", market: "NO" },
   { code: "GB", name: "United Kingdom", market: "UK" },
   { code: "US", name: "United States", market: "US" },
 ];
