@@ -42,10 +42,13 @@ export const SHIPPING_USD: Record<Market, number> = {
   NO: 12,
 };
 
+/** Alphabetical by name: this is the order the checkout dropdowns show. */
 export const COUNTRIES: Country[] = [
+  { code: "AU", name: "Australia", market: "AU" },
   { code: "AT", name: "Austria", market: "EU", vatRate: 20 },
   { code: "BE", name: "Belgium", market: "EU", vatRate: 21 },
   { code: "BG", name: "Bulgaria", market: "EU", vatRate: 20 },
+  { code: "CA", name: "Canada", market: "CA" },
   { code: "HR", name: "Croatia", market: "EU", vatRate: 25 },
   { code: "CY", name: "Cyprus", market: "EU", vatRate: 19 },
   { code: "CZ", name: "Czechia", market: "EU", vatRate: 21 },
@@ -63,6 +66,7 @@ export const COUNTRIES: Country[] = [
   { code: "LU", name: "Luxembourg", market: "EU", vatRate: 17 },
   { code: "MT", name: "Malta", market: "EU", vatRate: 18 },
   { code: "NL", name: "Netherlands", market: "EU", vatRate: 21 },
+  { code: "NO", name: "Norway", market: "NO" },
   { code: "PL", name: "Poland", market: "EU", vatRate: 23 },
   { code: "PT", name: "Portugal", market: "EU", vatRate: 23 },
   { code: "RO", name: "Romania", market: "EU", vatRate: 21 },
@@ -70,9 +74,6 @@ export const COUNTRIES: Country[] = [
   { code: "SI", name: "Slovenia", market: "EU", vatRate: 22 },
   { code: "ES", name: "Spain", market: "EU", vatRate: 21 },
   { code: "SE", name: "Sweden", market: "EU", vatRate: 25 },
-  { code: "AU", name: "Australia", market: "AU" },
-  { code: "CA", name: "Canada", market: "CA" },
-  { code: "NO", name: "Norway", market: "NO" },
   { code: "GB", name: "United Kingdom", market: "UK" },
   { code: "US", name: "United States", market: "US" },
 ];
