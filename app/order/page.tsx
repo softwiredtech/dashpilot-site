@@ -109,7 +109,7 @@ export default function OrderPage() {
             </div>
             <p className="prelaunch-vat">
               VAT and shipping calculated at checkout · Ships to the EU, UK,
-              US, Canada &amp; Australia
+              US, Canada, Australia &amp; Norway
             </p>
 
             <ul className="prelaunch-list">

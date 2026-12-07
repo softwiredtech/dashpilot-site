@@ -4,7 +4,7 @@
  * - EU countries: the net price is charged plus the destination country's
  *   standard VAT rate (OSS-style destination taxation). VAT also applies to
  *   shipping, as tax follows the goods.
- * - UK, US, Canada and Australia: the net price is charged with no tax collected —
+ * - UK, US, Canada, Australia and Norway: the net price is charged with no tax collected —
  *   import duties/taxes are the customer's responsibility on delivery.
  *
  * VAT rates are standard rates as of July 2026. They change rarely but do
@@ -19,7 +19,7 @@
  */
 export const IMPORT_CHARGES_MAX_PERCENT = 30;
 
-export type Market = "EU" | "UK" | "US" | "CA" | "AU";
+export type Market = "EU" | "UK" | "US" | "CA" | "AU" | "NO";
 
 export type Country = {
   /** ISO 3166-1 alpha-2, what Stripe expects. */
@@ -37,6 +37,7 @@ export const SHIPPING_USD: Record<Market, number> = {
   US: 20,
   CA: 20,
   AU: 20,
+  NO: 20,
 };
 
 export const COUNTRIES: Country[] = [
@@ -69,6 +70,7 @@ export const COUNTRIES: Country[] = [
   { code: "SE", name: "Sweden", market: "EU", vatRate: 25 },
   { code: "AU", name: "Australia", market: "AU" },
   { code: "CA", name: "Canada", market: "CA" },
+  { code: "NO", name: "Norway", market: "NO" },
   { code: "GB", name: "United Kingdom", market: "UK" },
   { code: "US", name: "United States", market: "US" },
 ];
