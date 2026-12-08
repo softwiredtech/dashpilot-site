@@ -612,8 +612,9 @@ export default function OrderPage() {
                 <p className="import-note" role="note">
                   <strong>Import charges are not included.</strong> Import
                   tariffs, taxes and carrier fees are payable on delivery and
-                  can add up to {IMPORT_CHARGES_MAX_PERCENT}% of the order
-                  value (about {money(importChargesMaxCents)} on this order).
+                  can add {IMPORT_CHARGES_MAX_PERCENT}% or more of the order
+                  value (about {money(importChargesMaxCents)} or more on this
+                  order).
                 </p>
               )}
             </div>

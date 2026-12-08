@@ -233,7 +233,7 @@ export async function POST(req: NextRequest) {
                   : ""
               }${
                 country.market !== "EU"
-                  ? ` · Import tariffs, duties and taxes NOT included: payable by you on delivery (can be up to ${IMPORT_CHARGES_MAX_PERCENT}% of the order value)`
+                  ? ` · Import tariffs, duties and taxes NOT included: payable by you on delivery (can be ${IMPORT_CHARGES_MAX_PERCENT}% or more of the order value)`
                   : ""
               }`,
             },
