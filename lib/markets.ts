@@ -86,7 +86,7 @@ export const COUNTRIES: Country[] = [
   { code: "JP", name: "Japan", market: "INTL" },
   { code: "LI", name: "Liechtenstein", market: "INTL", euShippingRate: true },
   { code: "NZ", name: "New Zealand", market: "INTL" },
-  { code: "NO", name: "Norway", market: "INTL" },
+  { code: "NO", name: "Norway", market: "INTL", euShippingRate: true },
   { code: "SG", name: "Singapore", market: "INTL" },
   { code: "KR", name: "South Korea", market: "INTL" },
   { code: "CH", name: "Switzerland", market: "INTL", euShippingRate: true },
