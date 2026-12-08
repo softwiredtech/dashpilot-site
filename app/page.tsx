@@ -45,7 +45,7 @@ export default function Home() {
             </div>
             <p className="hero-note">
               {ORDERS_OPEN
-                ? "Ships to EU, UK, US, Canada, Australia & Norway · Open source"
+                ? "Ships to EU, UK, US, Canada, Australia & more · Open source"
                 : "Works with Tesla · 2× CAN · BLE 5 · First batch ships end of August 2026"}
             </p>
           </div>

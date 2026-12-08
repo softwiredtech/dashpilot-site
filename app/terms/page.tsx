@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
+import {
+  EU_RATE_COUNTRIES_PROSE,
+  INTL_COUNTRIES_PROSE,
+  INTL_RATE_COUNTRIES_PROSE,
+  SHIPPING_USD,
+} from "@/lib/markets";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions | DashKit",
 };
 
-const LAST_UPDATED = "31 July 2026";
+const LAST_UPDATED = "8 December 2026";
 
 export default function Terms() {
   return (
@@ -51,8 +57,8 @@ export default function Terms() {
           your country&apos;s VAT is added at checkout. EU businesses ordering
           with a valid VAT number from a member state other than Hungary are
           charged 0% VAT under the reverse-charge mechanism (Art. 196 EU VAT
-          Directive) and account for VAT themselves. For deliveries to the UK,
-          US, Canada, Australia and Norway, prices are net of tax and do not include
+          Directive) and account for VAT themselves. For deliveries to{" "}
+          {INTL_COUNTRIES_PROSE}, prices are net of tax and do not include
           import charges. Any import tariffs, duties or taxes are collected
           from you by your customs authority or the carrier and are your
           responsibility. Depending on your country, these can be as high as
@@ -63,8 +69,8 @@ export default function Terms() {
 
         <h2>Shipping</h2>
         <p>
-          We ship to the EU ($12), and to the UK, US, Canada, Australia and Norway ($20).
-          Dispatch
+          We ship to {EU_RATE_COUNTRIES_PROSE} (${SHIPPING_USD.EU}), and to{" "}
+          {INTL_RATE_COUNTRIES_PROSE} (${SHIPPING_USD.INTL}). Dispatch
           estimates are shown at the time of ordering; early-access batches are
           produced in limited runs, so dates are estimates rather than
           guarantees. If we cannot ship your order within 30 days of the
