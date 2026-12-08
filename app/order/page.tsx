@@ -10,7 +10,7 @@ import {
   COUNTRIES,
   findCountry,
   IMPORT_CHARGES_MAX_PERCENT,
-  SHIPPING_USD,
+  shippingUsd,
 } from "@/lib/markets";
 import {
   CURRENCY,
@@ -68,7 +68,7 @@ export default function OrderPage() {
 
   const country = findCountry(shippingCountry);
   const priceCents = price * 100;
-  const shippingCents = country ? SHIPPING_USD[country.market] * 100 : 0;
+  const shippingCents = country ? shippingUsd(country) * 100 : 0;
   // EU companies with a VAT number from another member state get the 0%
   // intra-community reverse charge. Mirrors the server's decision; the number
   // itself is verified against VIES server-side.
@@ -109,7 +109,7 @@ export default function OrderPage() {
             </div>
             <p className="prelaunch-vat">
               VAT and shipping calculated at checkout · Ships to the EU, UK,
-              US, Canada, Australia &amp; Norway
+              US, Canada, Australia &amp; more
             </p>
 
             <ul className="prelaunch-list">

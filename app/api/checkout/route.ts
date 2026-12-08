@@ -5,7 +5,8 @@ import { ORDERS_OPEN } from "@/lib/flags";
 import {
   findCountry,
   IMPORT_CHARGES_MAX_PERCENT,
-  SHIPPING_USD,
+  INTL_COUNTRIES_PROSE,
+  shippingUsd as shippingUsdFor,
   type Country,
 } from "@/lib/markets";
 import { CURRENCY, saleActive, SALE_NAME, unitPriceUsd } from "@/lib/pricing";
@@ -139,7 +140,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error:
-            "We currently only ship to the EU, the United Kingdom, the United States, Canada, Australia and Norway.",
+            `We currently only ship to the EU, ${INTL_COUNTRIES_PROSE}.`,
         },
         { status: 400 }
       );
@@ -174,13 +175,13 @@ export async function POST(req: NextRequest) {
     const now = Date.now();
     const onSale = saleActive(now);
     const priceUsd = unitPriceUsd(deviceOnly, now);
-    const shippingUsd = SHIPPING_USD[country.market];
+    const shippingUsd = shippingUsdFor(country);
     const origin = req.nextUrl.origin;
 
     // EU orders get the destination country's VAT on both the device and the
     // shipping — unless the buyer is a company with a VAT number from another
     // member state, in which case the intra-community reverse charge applies
-    // and 0% is charged. UK/US/CA/AU/NO orders are charged net — import duties are
+    // and 0% is charged. Orders to all other countries are charged net — import duties are
     // collected from the customer by the carrier.
     const euVat =
       is_company && tax_number && country.market === "EU"
