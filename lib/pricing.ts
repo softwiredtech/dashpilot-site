@@ -8,7 +8,7 @@
 export const CURRENCY = "usd";
 
 /** Full price: device + plug-and-play harness. */
-export const BASE_PRICE_USD = Number(process.env.NEXT_PUBLIC_PRICE_USD) || 139;
+export const BASE_PRICE_USD = Number(process.env.NEXT_PUBLIC_PRICE_USD) || 149;
 
 /** Knocked off the price when the buyer skips the harness, sale or not. */
 export const DEVICE_ONLY_DISCOUNT_USD = 12;
@@ -19,20 +19,18 @@ export const DEVICE_ONLY_DISCOUNT_USD = 12;
  * to the list price and the banners disappear. /api/checkout
  * checks the clock per request, so the sale price can't be bought late.
  *
- * To end the sale early set NEXT_PUBLIC_SALE_ENDS_AT to a past date; to
- * extend it, to a later one (any ISO 8601 timestamp).
+ * No sale is configured: the December sale ($99) was ended on 2026-12-14. To
+ * run one again set NEXT_PUBLIC_SALE_ENDS_AT to a future ISO 8601 timestamp.
  */
 export const SALE_NAME = "December sale";
 export const SALE_PRICE_USD = 99;
-const saleEndsAt = Date.parse(
-  process.env.NEXT_PUBLIC_SALE_ENDS_AT || "2026-12-31T23:59:59+01:00"
-);
-/** Sale end as epoch milliseconds; 0 when the configured date is unparseable. */
+const saleEndsAt = Date.parse(process.env.NEXT_PUBLIC_SALE_ENDS_AT || "");
+/** Sale end as epoch milliseconds; 0 when no (parseable) end date is set. */
 export const SALE_ENDS_AT = Number.isFinite(saleEndsAt) ? saleEndsAt : 0;
 
 /** Whether the sale is running at `now` (epoch ms). */
 export function saleActive(now: number): boolean {
-  return now < SALE_ENDS_AT && SALE_PRICE_USD < BASE_PRICE_USD;
+  return SALE_ENDS_AT > 0 && now < SALE_ENDS_AT && SALE_PRICE_USD < BASE_PRICE_USD;
 }
 
 /** Price outside the sale, shown struck through while it runs. */
