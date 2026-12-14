@@ -28,8 +28,8 @@ Marketing site for the DashPilot Android and iOS app. Built with Next.js 14 (App
 Copy `.env.example` to `.env.local` and fill in:
 
 - `STRIPE_SECRET_KEY` — Stripe secret key (use `sk_test_...` locally). Server-side only.
-- `NEXT_PUBLIC_PRICE_USD` — DashKit list price in whole US dollars (default: `139`).
-- `NEXT_PUBLIC_SALE_ENDS_AT` — optional ISO 8601 end of the December sale; see `lib/pricing.ts`.
+- `NEXT_PUBLIC_PRICE_USD` — DashKit list price in whole US dollars (default: `149`).
+- `NEXT_PUBLIC_SALE_ENDS_AT` — optional ISO 8601 sale end (no sale is running now); see `lib/pricing.ts`.
 
 In production, set both in the Vercel project settings.
 
