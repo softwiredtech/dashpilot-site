@@ -20,6 +20,7 @@ import {
   SALE_ENDS_AT,
   unitPriceUsd,
 } from "@/lib/pricing";
+import { getReferral } from "@/lib/referral";
 import { useNow } from "@/lib/useNow";
 import { parseEuVat, qualifiesForReverseCharge } from "@/lib/vat";
 
@@ -174,6 +175,7 @@ export default function OrderPage() {
       device_only: deviceOnly,
       model: deviceOnly ? "" : model,
       variant: deviceOnly ? "" : variant,
+      referral: getReferral(),
     };
 
     try {

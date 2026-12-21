@@ -3,6 +3,7 @@ import CookieBanner from "@/components/CookieBanner";
 import Footer from "@/components/Footer";
 import GoogleTag from "@/components/GoogleTag";
 import Header from "@/components/Header";
+import ReferralCapture from "@/components/ReferralCapture";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
 import type { Metadata } from "next";
@@ -71,6 +72,7 @@ export default function RootLayout({
         <main>{children}</main>
         <Footer />
         <Analytics />
+        <ReferralCapture />
         {UMAMI_ENABLED && (
           <Script
             src={UMAMI_SRC}

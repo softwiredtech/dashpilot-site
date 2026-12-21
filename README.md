@@ -43,6 +43,14 @@ In production, set both in the Vercel project settings.
 
 Test card: `4242 4242 4242 4242`, any future expiry / CVC.
 
+## Partner referrals
+
+Partners link to the site with `?utm_source=<partner>` (e.g. `/?utm_source=xenon`).
+Orders that follow get `referral: <partner>` in the metadata of both the Stripe
+Checkout session and the payment. The referral is kept in memory for the visit,
+and for 30 days in localStorage if the visitor accepts the cookie banner. Add
+new partners in `lib/partners.ts`.
+
 ## Notes
 
 - The DashPilot app is linked from the hero (Google Play; iOS App Store coming later).

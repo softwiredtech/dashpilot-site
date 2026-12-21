@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy | DashKit",
 };
 
-const LAST_UPDATED = "27 October 2026";
+const LAST_UPDATED = "21 December 2026";
 
 export default function PrivacyPolicy() {
   return (
@@ -64,6 +64,15 @@ export default function PrivacyPolicy() {
           .
         </p>
         <p>
+          <strong>Partner links.</strong> If you arrive through a
+          partner&apos;s link and place an order, we record which partner sent
+          you with that order, so we can credit them. If you click
+          &quot;Accept&quot; on our cookie banner, your browser also remembers
+          the partner for 30 days, in case you order later. Otherwise it is
+          forgotten when you leave or reload the site, and nothing is stored on
+          your device.
+        </p>
+        <p>
           <strong>If you email or call us.</strong> We keep your message and
           contact details so we can reply, and so we can let you know when
           ordering opens if you asked us to.
@@ -92,7 +101,8 @@ export default function PrivacyPolicy() {
           </li>
           <li>
             <strong>Legitimate interest:</strong> replying to your enquiry,
-            keeping the site secure and working.
+            keeping the site secure and working, crediting the partner who
+            referred an order.
           </li>
           <li>
             <strong>Consent:</strong> emailing you when ordering opens, if you
@@ -100,8 +110,8 @@ export default function PrivacyPolicy() {
             message from us.
           </li>
           <li>
-            <strong>Consent:</strong> advertising cookies and ad measurement,
-            if you accepted them on the cookie banner. Withdraw it at any time
+            <strong>Consent:</strong> advertising cookies, ad measurement and
+            remembering a partner&apos;s link, if you accepted them on the cookie banner. Withdraw it at any time
             under &quot;Cookie settings&quot;.
           </li>
         </ul>
