@@ -9,6 +9,7 @@ import {
   shippingUsd as shippingUsdFor,
   type Country,
 } from "@/lib/markets";
+import { findPartner, REFERRAL_PARAM } from "@/lib/partners";
 import { CURRENCY, saleActive, SALE_NAME, unitPriceUsd } from "@/lib/pricing";
 import { getStripe } from "@/lib/stripe";
 import {
@@ -112,7 +113,9 @@ export async function POST(req: NextRequest) {
       device_only,
       model,
       variant,
+      referral,
     } = await req.json();
+    const partner = findPartner(referral);
     const deviceOnly = device_only === true;
 
     if (
@@ -256,7 +259,12 @@ export async function POST(req: NextRequest) {
       ],
       mode: "payment",
       success_url: `${origin}/order/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/order/cancelled`,
+      cancel_url: `${origin}/order/cancelled${
+        partner ? `?${REFERRAL_PARAM}=${partner}` : ""
+      }`,
+      // Session metadata isn't copied to the payment, which is what the
+      // Dashboard's payment list and exports show.
+      ...(partner && { payment_intent_data: { metadata: { referral: partner } } }),
       metadata: {
         order_type: "developer_early_access",
         customer_name: name,
@@ -279,6 +287,7 @@ export async function POST(req: NextRequest) {
         }),
         device_only: deviceOnly ? "true" : "false",
         ...(onSale && { sale: SALE_NAME }),
+        ...(partner && { referral: partner }),
         ...(vehicle
           ? {
               vehicle_model: vehicle.model.code,
