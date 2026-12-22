@@ -157,6 +157,13 @@ export default function Install() {
               </span>
             </a>
           </div>
+          <p className="install-app-alt">
+            <Image src="/images/xenon-dash.png" alt="" width={36} height={36} />
+            <span>
+              <strong>Using Xenon Dash?</strong> Set up DashKit in the Xenon
+              app instead.
+            </span>
+          </p>
         </div>
 
         <div className="install-note">
