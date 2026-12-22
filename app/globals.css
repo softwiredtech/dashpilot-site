@@ -3268,6 +3268,28 @@ footer {
   line-height: 1.6;
 }
 
+/* Full-width strip along the bottom of the app box */
+.install-app-alt {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.install-app-alt img {
+  flex: none;
+  border-radius: 999px;
+}
+
+.install-app-alt strong {
+  font-weight: 600;
+}
+
 .install-note {
   margin: -24px 0 48px;
   padding: 18px 22px;
