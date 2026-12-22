@@ -3175,11 +3175,46 @@ footer {
   margin: 0;
 }
 
+.install-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* Xenon Dash's own app icon (public/images/xenon-dash.png), as they publish it */
+.install-works {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 18px 6px 7px;
+  font-size: 16px;
+  color: var(--text-dim);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.install-works:hover {
+  border-color: var(--accent-line);
+}
+
+.install-works img {
+  border-radius: 999px;
+}
+
+.install-works strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .install-fit {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: 20px;
   padding: 8px 14px;
   font-size: 14px;
   color: var(--text-dim);
