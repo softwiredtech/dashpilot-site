@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -14,6 +15,7 @@ const VIDEO_ID = "ooZZbKPaV5I";
 const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.softwiredtech.dashpilot";
 const TESTFLIGHT_URL = "https://testflight.apple.com/join/hXTwZmh5";
+const XENON_DASH_URL = "https://xenondash.com";
 
 type Step = {
   title: string;
@@ -91,10 +93,28 @@ export default function Install() {
             full walkthrough below, or follow the written steps if you&apos;d
             rather read.
           </p>
-          <p className="install-fit">
-            This guide is for the <strong>Model 3 and Model Y</strong> with the
-            blue A-pillar connector.
-          </p>
+          <div className="install-tags">
+            <p className="install-fit">
+              This guide is for the <strong>Model 3 and Model Y</strong> with
+              the blue A-pillar connector.
+            </p>
+            <a
+              href={XENON_DASH_URL}
+              className="install-works"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Image
+                src="/images/xenon-dash.png"
+                alt=""
+                width={30}
+                height={30}
+              />
+              <span>
+                Works with <strong>Xenon Dash</strong>
+              </span>
+            </a>
+          </div>
         </div>
 
         <div className="install-app">
