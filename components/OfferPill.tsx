@@ -6,10 +6,10 @@ import { ORDERS_OPEN } from "@/lib/flags";
 import { saleActive, SALE_ENDS_AT } from "@/lib/pricing";
 import { useNow } from "@/lib/useNow";
 
-import { SalePrice, SaleTag } from "./SalePromo";
+import { SalePrice, SaleTag, SaleTimer } from "./SalePromo";
 
-/** Sale banner linking to /order, shown above a hero title: sale tag and a
- *  big "$99" against the struck-through list price.
+/** Sale banner linking to /order, shown above a hero title: sale tag, big
+ *  sale price against the struck-through list price, and a live countdown.
  *  Renders nothing once the sale ends or ordering closes. */
 export default function OfferPill({ location }: { location: string }) {
   const now = useNow();
@@ -24,7 +24,10 @@ export default function OfferPill({ location }: { location: string }) {
       data-event="offer-pill"
       data-event-location={location}
     >
-      <SaleTag />
+      <span className="sale-head">
+        <SaleTag />
+        <SaleTimer now={now} />
+      </span>
       <SalePrice />
     </Link>
   );

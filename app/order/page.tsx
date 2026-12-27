@@ -24,7 +24,7 @@ import { getReferral } from "@/lib/referral";
 import { useNow } from "@/lib/useNow";
 import { parseEuVat, qualifiesForReverseCharge } from "@/lib/vat";
 
-import { SalePrice, SaleTag } from "@/components/SalePromo";
+import { SalePrice, SaleTag, SaleTimer } from "@/components/SalePromo";
 
 import { DEVICE_ONLY, PARTIAL_SUPPORT_NOTE, VEHICLE_MODELS } from "./vehicles";
 
@@ -53,8 +53,8 @@ export default function OrderPage() {
   );
   const productChosen = deviceOnly || Boolean(selectedVariant);
 
-  // Ticks every second, so the prices flip back to list price the moment
-  // the sale ends. Until the browser clock is known,
+  // Ticks every second, so the countdown runs and the prices flip back to
+  // list price the moment the sale ends. Until the browser clock is known,
   // assume the sale is still on, matching the prerendered page.
   const now = useNow();
   const at = now ?? SALE_ENDS_AT - 1;
@@ -224,7 +224,10 @@ export default function OrderPage() {
         </p>
         {onSale && (
           <div className="offer-card">
-            <SaleTag />
+            <span className="sale-head">
+              <SaleTag />
+              <SaleTimer now={now} />
+            </span>
             <SalePrice deviceOnly={deviceOnly} />
           </div>
         )}
