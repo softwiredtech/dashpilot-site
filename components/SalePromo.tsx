@@ -13,7 +13,7 @@ export function SaleTag() {
   return <span className="sale-tag">{SALE_NAME}</span>;
 }
 
-/** Oversized sale price next to the struck-through list price and "10% off". */
+/** Oversized sale price next to the struck-through list price and the percent off. */
 export function SalePrice({ deviceOnly = false }: { deviceOnly?: boolean }) {
   // Only rendered while the sale runs, so price it inside the sale window.
   const price = unitPriceUsd(deviceOnly, SALE_ENDS_AT - 1);
