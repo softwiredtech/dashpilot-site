@@ -24,7 +24,7 @@ export const DEVICE_ONLY_DISCOUNT_USD = 12;
  * extend it, to a later one (any ISO 8601 timestamp).
  */
 export const SALE_NAME = "End of Year sale";
-export const SALE_PERCENT_OFF = 10;
+export const SALE_PERCENT_OFF = 15;
 const saleEndsAt = Date.parse(
   process.env.NEXT_PUBLIC_SALE_ENDS_AT || "2026-12-31T23:59:59+01:00"
 );

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties, ReactNode } from "react";
 
 import GithubIcon from "@/components/GithubIcon";
 import OfferPill from "@/components/OfferPill";
@@ -8,6 +9,100 @@ import { ORDER_CTA_LABEL, ORDERS_OPEN } from "@/lib/flags";
 import { DISCORD, GITHUB_APP, GITHUB_FIRMWARE } from "@/lib/links";
 
 const OVERVIEW_VIDEO_ID = "J97PuWTH-S4";
+
+/** Apps DashKit works with, shown as the second section of the page. */
+const APPS = [
+  {
+    name: "DashPilot",
+    icon: "/app-icon.png",
+    href: "/dashboards",
+    desc: "The DashKit companion app. Live dashboards on your phone, plus every automation and setting.",
+  },
+  {
+    name: "Xenon Dash",
+    icon: "/images/xenon-dash.png",
+    href: "https://xenondash.com",
+    desc: "Pair DashKit right in the Xenon app and run your Xenon dashboards on it.",
+  },
+  {
+    name: "Scan My Tesla",
+    icon: "/images/scan-my-tesla.png",
+    href: "https://www.scanmytesla.com",
+    desc: "Streams both CAN buses over DashKit's own WiFi for deep battery and drivetrain data.",
+  },
+];
+
+/** Features on the ring around the device: 24px stroke icon, a few words, and
+ *  the same color the feature has in the automations list further down. */
+const FEATURES: { label: string; color: string; icon: ReactNode }[] = [
+  {
+    label: "Live dashboard",
+    color: "#e4e4e7",
+    icon: (
+      <>
+        <rect x="2" y="6" width="20" height="12" rx="2.5" />
+        <path d="M8 14.5a4 4 0 0 1 8 0" />
+        <path d="m12 14.5 1.6-2.2" />
+      </>
+    ),
+  },
+  {
+    label: "Wipers stay off",
+    color: "#7fb3f0",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="2.5" />
+        <path d="M3 12h6.5M14.5 12H21M12 14.5V21" />
+      </>
+    ),
+  },
+  {
+    label: "AC swing",
+    color: "#88e0a6",
+    icon: (
+      <>
+        <path d="M12.8 19.6A2 2 0 1 0 14 16H2" />
+        <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" />
+        <path d="M9.8 4.4A2 2 0 1 1 11 8H2" />
+      </>
+    ),
+  },
+  {
+    label: "Battery preheat",
+    color: "#f2b46b",
+    icon: (
+      <>
+        <rect x="2" y="11" width="17" height="9" rx="2" />
+        <path d="M22 14v3" />
+        <path d="M6.5 3c-1 1.3 1 2.4 0 4M10.5 3c-1 1.3 1 2.4 0 4M14.5 3c-1 1.3 1 2.4 0 4" />
+      </>
+    ),
+  },
+  {
+    label: "Multi-finger taps",
+    color: "#b3a0f5",
+    icon: (
+      <>
+        <rect x="2" y="5" width="20" height="14" rx="2.5" />
+        <circle cx="8" cy="14" r="1" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="12.5" r="1" fill="currentColor" stroke="none" />
+        <circle cx="16" cy="14" r="1" fill="currentColor" stroke="none" />
+        <path d="M9.8 9.6a3 3 0 0 1 4.4 0" />
+      </>
+    ),
+  },
+  {
+    label: "Climate keep-on",
+    color: "#7cd8e8",
+    icon: (
+      <>
+        <path d="M12 2v20M2 12h20" />
+        <path d="m9 5 3 3 3-3M9 19l3-3 3 3M5 9l3 3-3 3M19 9l-3 3 3 3" />
+      </>
+    ),
+  },
+];
 
 export default function Home() {
   return (
@@ -52,109 +147,105 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------- HUB ---------- */}
-      <section className="section hub-section" id="features" data-section="features">
+      {/* ---------- WORKS WITH ---------- */}
+      <section className="section works-section" id="works-with" data-section="works-with">
         <div className="container">
-          {/* Center: the device. Sides: the automations it unlocks, each
-              pointing back at the hardware that runs them. */}
-          <div className="hub">
-            <div className="hub-col hub-col--left">
-              <div className="hub-card hub-card--cyan">
-                <svg className="hub-arrow" viewBox="0 0 40 16" fill="none" aria-hidden="true">
-                  <line x1="38" y1="8" x2="8" y2="8" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 4" strokeLinecap="round" />
-                  <path d="M14 2 6 8l8 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="hub-card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="6" width="20" height="12" rx="2.5" />
-                    <path d="M8 14.5a4 4 0 0 1 8 0" />
-                    <path d="m12 14.5 1.6-2.2" />
-                  </svg>
-                </div>
-                <p className="hub-card-title">Live dashboard</p>
-                <p className="hub-card-desc">
-                  Your phone becomes an instrument cluster above the wheel:
-                  speed, gear, battery, blind spot and Autopilot state, live.
-                </p>
-              </div>
+          <div className="works-head">
+            <p className="eyebrow">Works with</p>
+            <h2>
+              One DashKit, <span className="accent">your choice of app</span>.
+            </h2>
+          </div>
+          <div className="works-grid">
+            {APPS.map((app) => {
+              const body = (
+                <>
+                  <span className="works-icon">
+                    <Image src={app.icon} alt="" width={84} height={84} />
+                    <span className="works-check" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="m3.5 8.5 3 3 6-7" />
+                      </svg>
+                    </span>
+                  </span>
+                  <span className="works-text">
+                    <strong className="works-name">{app.name}</strong>
+                    <span className="works-desc">{app.desc}</span>
+                  </span>
+                </>
+              );
+              return app.href.startsWith("/") ? (
+                <Link key={app.name} href={app.href} className="works-card">
+                  {body}
+                </Link>
+              ) : (
+                <a
+                  key={app.name}
+                  href={app.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="works-card"
+                >
+                  {body}
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-              <div className="hub-card hub-card--blue">
-                <svg className="hub-arrow" viewBox="0 0 40 16" fill="none" aria-hidden="true">
-                  <line x1="38" y1="8" x2="8" y2="8" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 4" strokeLinecap="round" />
-                  <path d="M14 2 6 8l8 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="hub-card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="9" />
-                    <circle cx="12" cy="12" r="2.5" />
-                    <path d="M3 12h6.5M14.5 12H21M12 14.5V21" />
-                  </svg>
-                </div>
-                <p className="hub-card-title">Wipers off on Autopilot</p>
-                <p className="hub-card-desc">
-                  Wipers set to off stay off when Autopilot engages. DashKit
-                  stops the car from switching them back to auto.
-                </p>
+      {/* ---------- FEATURES ---------- */}
+      {/* The device in the middle, the features it adds on a ring around it:
+          one icon and a few words each. The details live in the sections
+          further down. */}
+      <section className="section orbit-section" id="features" data-section="features">
+        <div className="container">
+          <div className="works-head">
+            <p className="eyebrow">Features</p>
+            <h2>
+              What DashKit <span className="accent">adds to your Tesla</span>
+            </h2>
+          </div>
+          <div className="orbit">
+            <div className="orbit-ring" aria-hidden="true" />
+            <div className="orbit-device">
+              <div className="orbit-device-glow" aria-hidden="true" />
+              <div className="orbit-device-frame">
+                <Image
+                  src="/images/dashkit_top.png"
+                  alt="The DashKit device"
+                  fill
+                  sizes="220px"
+                  className="orbit-device-photo"
+                />
               </div>
             </div>
-
-            <div className="hub-center">
-              <div className="hub-device">
-                <div className="hub-device-glow" aria-hidden="true" />
-                <div className="hub-device-frame">
-                  <Image
-                    src="/images/dashkit_top.png"
-                    alt="The DashKit device"
-                    fill
-                    sizes="200px"
-                    className="hub-device-photo"
-                    priority
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="hub-col hub-col--right">
-              <div className="hub-card hub-card--green">
-                <svg className="hub-arrow" viewBox="0 0 40 16" fill="none" aria-hidden="true">
-                  <line x1="2" y1="8" x2="32" y2="8" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 4" strokeLinecap="round" />
-                  <path d="M26 2l8 6-8 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="hub-card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12.8 19.6A2 2 0 1 0 14 16H2" />
-                    <path d="M17.5 8a2.5 2.5 0 1 1 2 4H2" />
-                    <path d="M9.8 4.4A2 2 0 1 1 11 8H2" />
-                  </svg>
-                </div>
-                <p className="hub-card-title">AC swing</p>
-                <p className="hub-card-desc">
-                  The dash vents sweep side to side like an oscillating fan,
-                  for the driver, the passenger or both.
-                </p>
-              </div>
-
-              <div className="hub-card hub-card--violet">
-                <svg className="hub-arrow" viewBox="0 0 40 16" fill="none" aria-hidden="true">
-                  <line x1="2" y1="8" x2="32" y2="8" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 4" strokeLinecap="round" />
-                  <path d="M26 2l8 6-8 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-                <div className="hub-card-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="5" width="20" height="14" rx="2.5" />
-                    <circle cx="8" cy="14" r="1" fill="currentColor" stroke="none" />
-                    <circle cx="12" cy="12.5" r="1" fill="currentColor" stroke="none" />
-                    <circle cx="16" cy="14" r="1" fill="currentColor" stroke="none" />
-                    <path d="M9.8 9.6a3 3 0 0 1 4.4 0" />
-                  </svg>
-                </div>
-                <p className="hub-card-title">Multi-touch triggers</p>
-                <p className="hub-card-desc">
-                  Three-, four-, and five-finger taps on the touchscreen
-                  mapped to actions like opening the glovebox.
-                </p>
-              </div>
-            </div>
+            <ul className="orbit-nodes">
+              {FEATURES.map((feature, i) => {
+                // Six points on the ring, starting at the top, clockwise.
+                const angle = ((i * 360) / FEATURES.length - 90) * (Math.PI / 180);
+                return (
+                  <li
+                    key={feature.label}
+                    className="orbit-node"
+                    style={
+                      {
+                        "--x": Math.cos(angle).toFixed(4),
+                        "--y": Math.sin(angle).toFixed(4),
+                        "--node": feature.color,
+                      } as CSSProperties
+                    }
+                  >
+                    <span className="orbit-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        {feature.icon}
+                      </svg>
+                    </span>
+                    <span className="orbit-label">{feature.label}</span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </section>
