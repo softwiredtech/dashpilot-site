@@ -15,7 +15,8 @@
  * Deliberately left out: Russia and Belarus (EU sanctions), Argentina (Tesla
  * has a showroom there but no deliveries yet), and China and India (customs
  * can hold or refuse an uncertified Bluetooth device, and India's import
- * charges are punitive).
+ * charges are punitive), and Israel (the owner's call, do not re-add it under
+ * the Tesla-markets rule).
  *
  * VAT rates are standard rates as of July 2026. They change rarely but do
  * change (e.g. Estonia 2025, Romania 2025) — review this table when a member
@@ -83,7 +84,6 @@ export const COUNTRIES: Country[] = [
   { code: "HU", name: "Hungary", market: "EU", vatRate: 27 },
   { code: "IS", name: "Iceland", market: "INTL", euShippingRate: true },
   { code: "IE", name: "Ireland", market: "EU", vatRate: 23 },
-  { code: "IL", name: "Israel", market: "INTL" },
   { code: "IT", name: "Italy", market: "EU", vatRate: 22 },
   { code: "JP", name: "Japan", market: "INTL" },
   { code: "JO", name: "Jordan", market: "INTL" },
