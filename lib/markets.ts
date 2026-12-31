@@ -8,9 +8,14 @@
  *   collected. Import duties/taxes are the customer's responsibility on
  *   delivery.
  *
- * INTL countries are picked for predictable customs on a consumer parcel sent
- * duties-unpaid: a reliable carrier network, a routine pay-on-delivery import
- * process, and no import licence needed for a low-power Bluetooth device.
+ * INTL covers the rest of Europe outside the EU (at the EU shipping rate, see
+ * `euShippingRate`) and the countries outside Europe where Tesla sells cars
+ * (at the international rate). Parcels go duties-unpaid.
+ *
+ * Deliberately left out: Russia and Belarus (EU sanctions), Argentina (Tesla
+ * has a showroom there but no deliveries yet), and China and India (customs
+ * can hold or refuse an uncertified Bluetooth device, and India's import
+ * charges are punitive).
  *
  * VAT rates are standard rates as of July 2026. They change rarely but do
  * change (e.g. Estonia 2025, Romania 2025) — review this table when a member
@@ -55,11 +60,16 @@ export function shippingUsd(country: Country): number {
 
 /** Alphabetical by name: this is the order the checkout dropdowns show. */
 export const COUNTRIES: Country[] = [
+  { code: "AL", name: "Albania", market: "INTL", euShippingRate: true },
+  { code: "AD", name: "Andorra", market: "INTL", euShippingRate: true },
   { code: "AU", name: "Australia", market: "INTL" },
   { code: "AT", name: "Austria", market: "EU", vatRate: 20 },
   { code: "BE", name: "Belgium", market: "EU", vatRate: 21 },
+  { code: "BA", name: "Bosnia and Herzegovina", market: "INTL", euShippingRate: true },
   { code: "BG", name: "Bulgaria", market: "EU", vatRate: 20 },
   { code: "CA", name: "Canada", market: "INTL" },
+  { code: "CL", name: "Chile", market: "INTL" },
+  { code: "CO", name: "Colombia", market: "INTL" },
   { code: "HR", name: "Croatia", market: "EU", vatRate: 25 },
   { code: "CY", name: "Cyprus", market: "EU", vatRate: 19 },
   { code: "CZ", name: "Czechia", market: "EU", vatRate: 21 },
@@ -73,19 +83,36 @@ export const COUNTRIES: Country[] = [
   { code: "HU", name: "Hungary", market: "EU", vatRate: 27 },
   { code: "IS", name: "Iceland", market: "INTL", euShippingRate: true },
   { code: "IE", name: "Ireland", market: "EU", vatRate: 23 },
+  { code: "IL", name: "Israel", market: "INTL" },
   { code: "IT", name: "Italy", market: "EU", vatRate: 22 },
   { code: "JP", name: "Japan", market: "INTL" },
+  { code: "JO", name: "Jordan", market: "INTL" },
+  { code: "XK", name: "Kosovo", market: "INTL", euShippingRate: true },
   { code: "LV", name: "Latvia", market: "EU", vatRate: 21 },
   { code: "LI", name: "Liechtenstein", market: "INTL", euShippingRate: true },
   { code: "LT", name: "Lithuania", market: "EU", vatRate: 21 },
   { code: "LU", name: "Luxembourg", market: "EU", vatRate: 17 },
+  { code: "MO", name: "Macau", market: "INTL" },
+  { code: "MY", name: "Malaysia", market: "INTL" },
   { code: "MT", name: "Malta", market: "EU", vatRate: 18 },
+  { code: "MX", name: "Mexico", market: "INTL" },
+  { code: "MD", name: "Moldova", market: "INTL", euShippingRate: true },
+  { code: "MC", name: "Monaco", market: "INTL", euShippingRate: true },
+  { code: "ME", name: "Montenegro", market: "INTL", euShippingRate: true },
+  { code: "MA", name: "Morocco", market: "INTL" },
   { code: "NL", name: "Netherlands", market: "EU", vatRate: 21 },
   { code: "NZ", name: "New Zealand", market: "INTL" },
+  { code: "MK", name: "North Macedonia", market: "INTL", euShippingRate: true },
   { code: "NO", name: "Norway", market: "INTL", euShippingRate: true },
+  { code: "PH", name: "Philippines", market: "INTL" },
   { code: "PL", name: "Poland", market: "EU", vatRate: 23 },
   { code: "PT", name: "Portugal", market: "EU", vatRate: 23 },
+  { code: "PR", name: "Puerto Rico", market: "INTL" },
+  { code: "QA", name: "Qatar", market: "INTL" },
   { code: "RO", name: "Romania", market: "EU", vatRate: 21 },
+  { code: "SM", name: "San Marino", market: "INTL", euShippingRate: true },
+  { code: "SA", name: "Saudi Arabia", market: "INTL" },
+  { code: "RS", name: "Serbia", market: "INTL", euShippingRate: true },
   { code: "SG", name: "Singapore", market: "INTL" },
   { code: "SK", name: "Slovakia", market: "EU", vatRate: 23 },
   { code: "SI", name: "Slovenia", market: "EU", vatRate: 22 },
@@ -93,9 +120,15 @@ export const COUNTRIES: Country[] = [
   { code: "ES", name: "Spain", market: "EU", vatRate: 21 },
   { code: "SE", name: "Sweden", market: "EU", vatRate: 25 },
   { code: "CH", name: "Switzerland", market: "INTL", euShippingRate: true },
+  { code: "TW", name: "Taiwan", market: "INTL" },
+  { code: "TH", name: "Thailand", market: "INTL" },
   { code: "TR", name: "Turkey", market: "INTL", euShippingRate: true },
-  { code: "GB", name: "United Kingdom", market: "INTL" },
+  { code: "UA", name: "Ukraine", market: "INTL", euShippingRate: true },
+  { code: "AE", name: "United Arab Emirates", market: "INTL" },
+  { code: "GB", name: "United Kingdom", market: "INTL", euShippingRate: true },
   { code: "US", name: "United States", market: "INTL" },
+  { code: "UY", name: "Uruguay", market: "INTL" },
+  { code: "VA", name: "Vatican City", market: "INTL", euShippingRate: true },
 ];
 
 export function findCountry(code: string): Country | undefined {
@@ -110,7 +143,9 @@ function joinNames(names: string[]): string {
 }
 
 const withArticle = (c: Country) =>
-  c.name.startsWith("United ") ? `the ${c.name}` : c.name;
+  c.name.startsWith("United ") || c.name === "Philippines"
+    ? `the ${c.name}`
+    : c.name;
 
 const INTL = COUNTRIES.filter((c) => c.market === "INTL");
 
