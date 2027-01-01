@@ -17,7 +17,6 @@ import {
   formatUsd,
   listPriceUsd,
   saleActive,
-  SALE_ENDS_AT,
   unitPriceUsd,
 } from "@/lib/pricing";
 import { getReferral } from "@/lib/referral";
@@ -53,19 +52,18 @@ export default function OrderPage() {
   );
   const productChosen = deviceOnly || Boolean(selectedVariant);
 
-  // Ticks every second, so the countdown runs and the prices flip back to
-  // list price the moment the sale ends. Until the browser clock is known,
-  // assume the sale is still on, matching the prerendered page.
+  // Ticks every second, so a timed sale's countdown runs and the prices flip
+  // back to list price the moment it ends. Until the browser clock is known
+  // (null), the sale is assumed to still be on, matching the prerendered page.
   const now = useNow();
-  const at = now ?? SALE_ENDS_AT - 1;
-  const onSale = saleActive(at);
+  const onSale = saleActive(now);
 
-  const price = unitPriceUsd(deviceOnly, at);
+  const price = unitPriceUsd(deviceOnly, now);
   const formattedPrice = formatUsd(price);
   const listPrice = listPriceUsd(deviceOnly);
   const formattedListPrice = formatUsd(listPrice);
   // What skipping the harness saves at today's prices.
-  const deviceOnlySaving = unitPriceUsd(false, at) - unitPriceUsd(true, at);
+  const deviceOnlySaving = unitPriceUsd(false, now) - unitPriceUsd(true, now);
 
   const country = findCountry(shippingCountry);
   const priceCents = price * 100;
